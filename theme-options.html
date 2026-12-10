@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impact — Theme Colour Options</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+    background:#E9EDF1;color:#0B2A45;padding:40px 24px 72px;
+  }
+  .wrap{max-width:1240px;margin:0 auto}
+  .page-head{max-width:720px;margin-bottom:34px}
+  .page-head .kicker{
+    display:inline-flex;align-items:center;gap:10px;font-size:11px;font-weight:600;
+    letter-spacing:.18em;text-transform:uppercase;color:#5E7284;margin-bottom:12px;
+  }
+  .page-head .kicker::before{content:"";width:26px;height:2px;background:#5E7284}
+  .page-head h1{font-family:'Montserrat',sans-serif;font-size:clamp(26px,4vw,40px);line-height:1.12;letter-spacing:-.02em}
+  .page-head p{margin-top:12px;color:#5E7284;font-size:14.5px;line-height:1.7}
+
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+  @media (max-width:980px){.grid{grid-template-columns:1fr}}
+
+  .theme{
+    background:var(--paper);border:1px solid rgba(11,42,69,.12);border-radius:18px;overflow:hidden;
+    box-shadow:0 26px 50px -40px rgba(11,42,69,.45);
+    display:flex;flex-direction:column;
+  }
+  .theme-top{padding:18px 22px 14px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .theme-name{font-family:'Montserrat',sans-serif;font-size:15px;font-weight:700;color:var(--ink)}
+  .badge{
+    font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
+    padding:6px 10px;border-radius:999px;background:var(--accent);color:var(--btn-ink);white-space:nowrap;
+  }
+
+  /* mini site */
+  .mini{border-top:1px solid rgba(11,42,69,.1);border-bottom:1px solid rgba(11,42,69,.1);background:#fff}
+  .m-header{background:var(--deep);padding:10px 16px;display:flex;align-items:center;justify-content:space-between}
+  .m-logo{display:flex;align-items:center;gap:6px;color:#fff;font-family:'Montserrat',sans-serif;font-weight:700;font-size:11px;letter-spacing:.02em}
+  .m-logo .slash{width:12px;height:16px;background:var(--accent);transform:skewX(-16deg);border-radius:2px;display:inline-block}
+  .m-nav{display:flex;gap:10px;font-size:8px;color:rgba(255,255,255,.72);letter-spacing:.04em}
+  .m-hero{background:var(--deep);padding:18px 20px 22px;position:relative;overflow:hidden}
+  .m-hero::after{content:"";position:absolute;right:-40px;top:-60px;width:160px;height:160px;border-radius:50%;background:var(--mid);opacity:.35}
+  .m-kicker{font-size:7px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+  .m-heading{font-family:'Montserrat',sans-serif;color:#fff;font-size:20px;line-height:1.15;letter-spacing:-.01em;max-width:300px}
+  .m-heading em{font-style:normal;color:var(--accent)}
+  .m-btn{display:inline-block;margin-top:12px;background:var(--accent);color:var(--btn-ink);font-size:8px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:7px 12px;border-radius:6px}
+
+  .m-tabs{display:flex;background:#fff;border-bottom:1px solid rgba(11,42,69,.12)}
+  .m-tab{flex:1;text-align:center;padding:9px 4px;font-size:7.5px;font-weight:500;color:#6B7F8F;border-left:1px solid #EDF2F6;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .m-tab:first-child{border-left:0}
+  .m-tab.on{background:var(--deep);color:#fff;font-weight:600}
+
+  .m-panel{background:var(--mid);padding:16px 18px 18px;display:grid;grid-template-columns:1.15fr .85fr;gap:14px}
+  .m-sub{font-size:6.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:6px}
+  .m-title{font-family:'Montserrat',sans-serif;color:#fff;font-size:15px;font-weight:600;margin-bottom:8px}
+  .m-p{font-size:8px;line-height:1.6;color:rgba(255,255,255,.72);max-width:230px}
+  .m-feat{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.16);display:grid;grid-template-columns:1fr 1fr;gap:5px 12px}
+  .m-feat span{position:relative;padding-left:10px;font-size:7.5px;color:rgba(255,255,255,.86);line-height:1.4}
+  .m-feat span::before{content:"";position:absolute;left:0;top:.5em;width:4px;height:4px;border-top:1.5px solid var(--accent);border-right:1.5px solid var(--accent);transform:rotate(45deg)}
+  .m-photo{background:#fff;border-radius:7px;min-height:96px;display:flex;align-items:center;justify-content:center;padding:8px}
+  .m-photo .ph{width:100%;height:78px;border-radius:4px;background:linear-gradient(135deg,var(--paper),#fff);border:1px solid rgba(11,42,69,.1);display:flex;align-items:center;justify-content:center;font-size:7px;letter-spacing:.16em;text-transform:uppercase;color:#9AAAB8}
+
+  .m-spec{margin-top:2px;background:#fff;border-radius:7px;padding:7px 9px;display:flex;gap:8px}
+  .m-spec .cell{flex:1;min-width:0}
+  .m-spec b{display:block;font-size:8px;color:var(--ink)}
+  .m-spec small{display:block;font-size:6px;letter-spacing:.1em;text-transform:uppercase;color:#9AAAB8;margin-top:2px}
+
+  /* swatches */
+  .swatches{display:flex;gap:0;border-radius:0}
+  .sw{flex:1;padding:13px 10px 12px;text-align:left;color:var(--btn-ink)}
+  .sw small{display:block;font-size:6.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.72;margin-bottom:3px}
+  .sw b{font-size:9.5px;font-weight:600;letter-spacing:.02em}
+  .hex-row{display:flex;gap:8px;flex-wrap:wrap;padding:12px 22px 18px;font-size:10.5px;color:#5E7284}
+  .hex{background:#fff;border:1px solid rgba(11,42,69,.12);border-radius:999px;padding:4px 9px;font-variant-numeric:tabular-nums}
+  .note{display:flex;gap:10px;align-items:flex-start;margin-top:26px;background:#fff;border:1px solid rgba(11,42,69,.12);border-radius:12px;padding:16px 18px;font-size:13px;line-height:1.7;color:#4B6172}
+  .note b{color:#0B2A45}
+  @media (max-width:520px){
+    body{padding:26px 14px 50px}
+    .m-panel{grid-template-columns:1fr}
+    .m-photo{min-height:72px}
+    .hex-row{padding:12px 16px 16px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="page-head">
+    <span class="kicker">Impact Techno Precision</span>
+    <h1>Theme colour options</h1>
+    <p>Each card shows the palette applied to a miniature version of the site — header, hero, machine tabs, dark panel, features and buttons. Pick the number you like and I'll apply it site-wide.</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- CURRENT -->
+    <section class="theme" style="--deep:#0B2A45;--mid:#123A55;--accent:#4FA8D8;--paper:#F4F7FA;--ink:#0B2A45;--btn-ink:#08243A">
+      <div class="theme-top">
+        <span class="theme-name">Current — Navy &amp; Blue</span>
+        <span class="badge" style="background:#DCE8F1;color:#0B2A45">In use</span>
+      </div>
+      <div class="mini">
+        <div class="m-header">
+          <span class="m-logo"><span class="slash"></span>IMPACT</span>
+          <span class="m-nav"><span>About</span><span>Capabilities</span><span>Materials</span><span>Contact</span></span>
+        </div>
+        <div class="m-hero">
+          <div class="m-kicker">Engineering Components</div>
+          <div class="m-heading">Precision components, engineered to <em>impact.</em></div>
+          <span class="m-btn">Email Your Drawing</span>
+        </div>
+        <div class="m-tabs">
+          <span class="m-tab on">VMC Machining</span><span class="m-tab">CNC Turning</span><span class="m-tab">Surface Grinding</span><span class="m-tab">Milling</span>
+        </div>
+        <div class="m-panel">
+          <div>
+            <div class="m-sub">VMC 1260 NVU · VMC 850 NVU</div>
+            <div class="m-title">VMC Machining</div>
+            <div class="m-p">Vertical machining centres for complex, tight-tolerance components.</div>
+            <div class="m-feat"><span>Up to 1750 × 820 mm</span><span>Up to 12,000 rpm</span><span>40-tool ATC</span></div>
+          </div>
+          <div class="m-photo"><span class="ph">Machine Photo</span></div>
+        </div>
+      </div>
+      <div class="swatches">
+        <div class="sw" style="background:#0B2A45;color:#fff"><small>Deep</small><b>#0B2A45</b></div>
+        <div class="sw" style="background:#123A55;color:#fff"><small>Panel</small><b>#123A55</b></div>
+        <div class="sw" style="background:#4FA8D8;color:#08243A"><small>Accent</small><b>#4FA8D8</b></div>
+        <div class="sw" style="background:#F4F7FA;color:#0B2A45"><small>Paper</small><b>#F4F7FA</b></div>
+      </div>
+    </section>
+
+    <!-- 1 -->
+    <section class="theme" style="--deep:#1C1F24;--mid:#3A4048;--accent:#C2A878;--paper:#F4F2EE;--ink:#1C1F24;--btn-ink:#1C1F24">
+      <div class="theme-top">
+        <span class="theme-name">1 · Graphite &amp; Sand</span>
+        <span class="badge">Recommended</span>
+      </div>
+      <div class="mini">
+        <div class="m-header">
+          <span class="m-logo"><span class="slash"></span>IMPACT</span>
+          <span class="m-nav"><span>About</span><span>Capabilities</span><span>Materials</span><span>Contact</span></span>
+        </div>
+        <div class="m-hero">
+          <div class="m-kicker">Engineering Components</div>
+          <div class="m-heading">Precision components, engineered to <em>impact.</em></div>
+          <span class="m-btn">Email Your Drawing</span>
+        </div>
+        <div class="m-tabs">
+          <span class="m-tab on">VMC Machining</span><span class="m-tab">CNC Turning</span><span class="m-tab">Surface Grinding</span><span class="m-tab">Milling</span>
+        </div>
+        <div class="m-panel">
+          <div>
+            <div class="m-sub">VMC 1260 NVU · VMC 850 NVU</div>
+            <div class="m-title">VMC Machining</div>
+            <div class="m-p">Vertical machining centres for complex, tight-tolerance components.</div>
+            <div class="m-feat"><span>Up to 1750 × 820 mm</span><span>Up to 12,000 rpm</span><span>40-tool ATC</span></div>
+          </div>
+          <div class="m-photo"><span class="ph">Machine Photo</span></div>
+        </div>
+      </div>
+      <div class="swatches">
+        <div class="sw" style="background:#1C1F24;color:#fff"><small>Deep</small><b>#1C1F24</b></div>
+        <div class="sw" style="background:#3A4048;color:#fff"><small>Panel</small><b>#3A4048</b></div>
+        <div class="sw" style="background:#C2A878;color:#1C1F24"><small>Accent</small><b>#C2A878</b></div>
+        <div class="sw" style="background:#F4F2EE;color:#1C1F24"><small>Paper</small><b>#F4F2EE</b></div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section class="theme" style="--deep:#101214;--mid:#2C343B;--accent:#8A98A6;--paper:#F4F6F7;--ink:#101214;--btn-ink:#101214">
+      <div class="theme-top">
+        <span class="theme-name">2 · Monochrome Steel</span>
+        <span class="badge" style="background:#DDE5EA;color:#101214">Neutral</span>
+      </div>
+      <div class="mini">
+        <div class="m-header">
+          <span class="m-logo"><span class="slash"></span>IMPACT</span>
+          <span class="m-nav"><span>About</span><span>Capabilities</span><span>Materials</span><span>Contact</span></span>
+        </div>
+        <div class="m-hero">
+          <div class="m-kicker">Engineering Components</div>
+          <div class="m-heading">Precision components, engineered to <em>impact.</em></div>
+          <span class="m-btn">Email Your Drawing</span>
+        </div>
+        <div class="m-tabs">
+          <span class="m-tab on">VMC Machining</span><span class="m-tab">CNC Turning</span><span class="m-tab">Surface Grinding</span><span class="m-tab">Milling</span>
+        </div>
+        <div class="m-panel">
+          <div>
+            <div class="m-sub">VMC 1260 NVU · VMC 850 NVU</div>
+            <div class="m-title">VMC Machining</div>
+            <div class="m-p">Vertical machining centres for complex, tight-tolerance components.</div>
+            <div class="m-feat"><span>Up to 1750 × 820 mm</span><span>Up to 12,000 rpm</span><span>40-tool ATC</span></div>
+          </div>
+          <div class="m-photo"><span class="ph">Machine Photo</span></div>
+        </div>
+      </div>
+      <div class="swatches">
+        <div class="sw" style="background:#101214;color:#fff"><small>Deep</small><b>#101214</b></div>
+        <div class="sw" style="background:#2C343B;color:#fff"><small>Panel</small><b>#2C343B</b></div>
+        <div class="sw" style="background:#8A98A6;color:#101214"><small>Accent</small><b>#8A98A6</b></div>
+        <div class="sw" style="background:#F4F6F7;color:#101214"><small>Paper</small><b>#F4F6F7</b></div>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section class="theme" style="--deep:#12241C;--mid:#1E4636;--accent:#C9A227;--paper:#F2F4EF;--ink:#12241C;--btn-ink:#12241C">
+      <div class="theme-top">
+        <span class="theme-name">3 · Forest &amp; Brass</span>
+        <span class="badge">Bold</span>
+      </div>
+      <div class="mini">
+        <div class="m-header">
+          <span class="m-logo"><span class="slash"></span>IMPACT</span>
+          <span class="m-nav"><span>About</span><span>Capabilities</span><span>Materials</span><span>Contact</span></span>
+        </div>
+        <div class="m-hero">
+          <div class="m-kicker">Engineering Components</div>
+          <div class="m-heading">Precision components, engineered to <em>impact.</em></div>
+          <span class="m-btn">Email Your Drawing</span>
+        </div>
+        <div class="m-tabs">
+          <span class="m-tab on">VMC Machining</span><span class="m-tab">CNC Turning</span><span class="m-tab">Surface Grinding</span><span class="m-tab">Milling</span>
+        </div>
+        <div class="m-panel">
+          <div>
+            <div class="m-sub">VMC 1260 NVU · VMC 850 NVU</div>
+            <div class="m-title">VMC Machining</div>
+            <div class="m-p">Vertical machining centres for complex, tight-tolerance components.</div>
+            <div class="m-feat"><span>Up to 1750 × 820 mm</span><span>Up to 12,000 rpm</span><span>40-tool ATC</span></div>
+          </div>
+          <div class="m-photo"><span class="ph">Machine Photo</span></div>
+        </div>
+      </div>
+      <div class="swatches">
+        <div class="sw" style="background:#12241C;color:#fff"><small>Deep</small><b>#12241C</b></div>
+        <div class="sw" style="background:#1E4636;color:#fff"><small>Panel</small><b>#1E4636</b></div>
+        <div class="sw" style="background:#C9A227;color:#12241C"><small>Accent</small><b>#C9A227</b></div>
+        <div class="sw" style="background:#F2F4EF;color:#12241C"><small>Paper</small><b>#F2F4EF</b></div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section class="theme" style="--deep:#241618;--mid:#5E2A30;--accent:#C08A5E;--paper:#F6F1EA;--ink:#241618;--btn-ink:#241618">
+      <div class="theme-top">
+        <span class="theme-name">4 · Burgundy &amp; Stone</span>
+        <span class="badge">Warm</span>
+      </div>
+      <div class="mini">
+        <div class="m-header">
+          <span class="m-logo"><span class="slash"></span>IMPACT</span>
+          <span class="m-nav"><span>About</span><span>Capabilities</span><span>Materials</span><span>Contact</span></span>
+        </div>
+        <div class="m-hero">
+          <div class="m-kicker">Engineering Components</div>
+          <div class="m-heading">Precision components, engineered to <em>impact.</em></div>
+          <span class="m-btn">Email Your Drawing</span>
+        </div>
+        <div class="m-tabs">
+          <span class="m-tab on">VMC Machining</span><span class="m-tab">CNC Turning</span><span class="m-tab">Surface Grinding</span><span class="m-tab">Milling</span>
+        </div>
+        <div class="m-panel">
+          <div>
+            <div class="m-sub">VMC 1260 NVU · VMC 850 NVU</div>
+            <div class="m-title">VMC Machining</div>
+            <div class="m-p">Vertical machining centres for complex, tight-tolerance components.</div>
+            <div class="m-feat"><span>Up to 1750 × 820 mm</span><span>Up to 12,000 rpm</span><span>40-tool ATC</span></div>
+          </div>
+          <div class="m-photo"><span class="ph">Machine Photo</span></div>
+        </div>
+      </div>
+      <div class="swatches">
+        <div class="sw" style="background:#241618;color:#fff"><small>Deep</small><b>#241618</b></div>
+        <div class="sw" style="background:#5E2A30;color:#fff"><small>Panel</small><b>#5E2A30</b></div>
+        <div class="sw" style="background:#C08A5E;color:#241618"><small>Accent</small><b>#C08A5E</b></div>
+        <div class="sw" style="background:#F6F1EA;color:#241618"><small>Paper</small><b>#F6F1EA</b></div>
+      </div>
+    </section>
+
+    <!-- 5 -->
+    <section class="theme" style="--deep:#122E2C;--mid:#1F4F4B;--accent:#7FB3AC;--paper:#F1F5F3;--ink:#122E2C;--btn-ink:#122E2C">
+      <div class="theme-top">
+        <span class="theme-name">5 · Slate Teal</span>
+        <span class="badge">Calm</span>
+      </div>
+      <div class="mini">
+        <div class="m-header">
+          <span class="m-logo"><span class="slash"></span>IMPACT</span>
+          <span class="m-nav"><span>About</span><span>Capabilities</span><span>Materials</span><span>Contact</span></span>
+        </div>
+        <div class="m-hero">
+          <div class="m-kicker">Engineering Components</div>
+          <div class="m-heading">Precision components, engineered to <em>impact.</em></div>
+          <span class="m-btn">Email Your Drawing</span>
+        </div>
+        <div class="m-tabs">
+          <span class="m-tab on">VMC Machining</span><span class="m-tab">CNC Turning</span><span class="m-tab">Surface Grinding</span><span class="m-tab">Milling</span>
+        </div>
+        <div class="m-panel">
+          <div>
+            <div class="m-sub">VMC 1260 NVU · VMC 850 NVU</div>
+            <div class="m-title">VMC Machining</div>
+            <div class="m-p">Vertical machining centres for complex, tight-tolerance components.</div>
+            <div class="m-feat"><span>Up to 1750 × 820 mm</span><span>Up to 12,000 rpm</span><span>40-tool ATC</span></div>
+          </div>
+          <div class="m-photo"><span class="ph">Machine Photo</span></div>
+        </div>
+      </div>
+      <div class="swatches">
+        <div class="sw" style="background:#122E2C;color:#fff"><small>Deep</small><b>#122E2C</b></div>
+        <div class="sw" style="background:#1F4F4B;color:#fff"><small>Panel</small><b>#1F4F4B</b></div>
+        <div class="sw" style="background:#7FB3AC;color:#122E2C"><small>Accent</small><b>#7FB3AC</b></div>
+        <div class="sw" style="background:#F1F5F3;color:#122E2C"><small>Paper</small><b>#F1F5F3</b></div>
+      </div>
+    </section>
+
+  </div>
+
+  <div class="note">
+    <span>💡</span>
+    <div><b>Note:</b> the logo in the real site is blue. Graphite &amp; Sand and Monochrome Steel keep the logo looking natural; Forest, Burgundy and Teal would suit a recoloured logo (I can do that). Tell me a number and I'll apply it to the live site.</div>
+  </div>
+</div>
+</body>
+</html>
