@@ -30,7 +30,9 @@ $pages = @(
   @{ File = "script.js";           Type = "application/javascript; charset=utf-8" },
   @{ File = "gallery-manifest.js"; Type = "application/javascript; charset=utf-8" },
   @{ File = "credits.html";        Type = "text/html; charset=utf-8" },
-  @{ File = "404.html";            Type = "text/html; charset=utf-8" }
+  @{ File = "404.html";            Type = "text/html; charset=utf-8" },
+  @{ File = "favicon.ico";         Type = "image/x-icon" },
+  @{ File = "sitemap.xml";         Type = "application/xml; charset=utf-8" }
 )
 
 Write-Host "Uploading page and assets to s3://$Bucket ..."
