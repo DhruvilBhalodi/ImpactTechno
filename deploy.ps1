@@ -32,7 +32,8 @@ $pages = @(
   @{ File = "credits.html";        Type = "text/html; charset=utf-8" },
   @{ File = "404.html";            Type = "text/html; charset=utf-8" },
   @{ File = "favicon.ico";         Type = "image/x-icon" },
-  @{ File = "sitemap.xml";         Type = "application/xml; charset=utf-8" }
+  @{ File = "sitemap.xml";         Type = "application/xml; charset=utf-8" },
+  @{ File = "robots.txt";          Type = "text/plain; charset=utf-8" }
 )
 
 Write-Host "Uploading page and assets to s3://$Bucket ..."

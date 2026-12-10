@@ -1,0 +1,24 @@
+# robots.txt for Impact Techno Precision LLP
+# https://impacttechnoprecision.com
+
+User-agent: *
+Allow: /
+
+# Explicitly allow major search engines and crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# Do not index the error page or deployment scripts
+Disallow: /deploy.ps1
+Disallow: /update-galleries.ps1
+
+Sitemap: https://impacttechnoprecision.com/sitemap.xml
