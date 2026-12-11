@@ -15,10 +15,19 @@ Single-page marketing website for **Impact Techno Precision LLP**, a precision m
 ├── images/               # All images, video and gallery photos
 │   ├── industries/       # Industry section photos
 │   └── components/       # Per-sector gallery photos
-├── deploy.ps1            # One-command AWS S3 + CloudFront deploy
+├── deploy.ps1            # Optional AWS S3 + CloudFront deploy (legacy)
 ├── update-galleries.ps1  # Rebuilds gallery-manifest.js
 └── Refresh Galleries.bat # Windows shortcut for the above
 ```
+
+## Hosting
+
+The site is served from **Cloudflare Pages**, built automatically from the `main`
+branch of this repository. Any push to `main` republishes the live site at
+https://impacttechnoprecision.com within a minute.
+
+The previous AWS S3 + CloudFront copy has been decommissioned; `deploy.ps1` is
+kept only for reference.
 
 ## Editing content
 
@@ -32,14 +41,17 @@ Single-page marketing website for **Impact Techno Precision LLP**, a precision m
 2. Run **Refresh Galleries.bat** (or `deploy.ps1`, which does it automatically).
 3. Refresh the page.
 
-## Deploying (AWS)
+## Deploying
+
+Push to `main` — Cloudflare Pages builds and publishes automatically.
 
 ```powershell
-.\deploy.ps1
+git add -A
+git commit -m "your message"
+git push
 ```
 
-Uploads the site and images to S3, invalidates CloudFront, and prints the live URL.
-Requires an AWS CLI profile named `impact` with write access to the bucket.
+No other step is required.
 
 ## Credits
 
