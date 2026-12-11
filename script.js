@@ -213,6 +213,26 @@
     galResizeTimer = setTimeout(renderGallery, 150);
   });
 
+  // Hero dial — live clock (IST, the factory's time). The orange tick is the seconds hand.
+  const heroTime = document.getElementById('heroTime');
+  if (heroTime) {
+    const heroTicker = document.getElementById('heroTicker');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const fmtClock = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false
+    });
+    const tickClock = () => {
+      const now = new Date();
+      heroTime.textContent = fmtClock.format(now);
+      if (heroTicker && !reduced) {
+        const secs = now.getSeconds() + now.getMilliseconds() / 1000;
+        heroTicker.style.transform = 'rotate(' + (secs * 6) + 'deg)';
+      }
+    };
+    tickClock();
+    setInterval(tickClock, 250);
+  }
+
   // Play the Why Impact background video while it is on screen.
   // Some phones refuse autoplay (Data Saver, battery saver, Low Power Mode),
   // so we retry on data load, on visibility change and on the first user gesture.

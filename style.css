@@ -93,6 +93,7 @@
   .hero-art{position:relative;display:flex;align-items:center;justify-content:center}
   .hero-art svg{width:100%;max-width:470px;height:auto;filter:drop-shadow(0 30px 60px rgba(0,0,0,.35))}
   .spin{transform-origin:260px 260px;animation:spin 70s linear infinite}
+  #heroTicker{transform-box:view-box;transform-origin:260px 260px;will-change:transform}
   @keyframes spin{to{transform:rotate(360deg)}}
   @media (prefers-reduced-motion:reduce){.spin{animation:none}}
 
