@@ -213,19 +213,51 @@
     galResizeTimer = setTimeout(renderGallery, 150);
   });
 
-  // Play the Why Impact background video only while it is on screen
+  // Play the Why Impact background video while it is on screen.
+  // Some phones refuse autoplay (Data Saver, battery saver, Low Power Mode),
+  // so we retry on data load, on visibility change and on the first user gesture.
   const whyVideo = document.querySelector('.why-video');
-  if (whyVideo && 'IntersectionObserver' in window) {
-    const whyObserver = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          whyVideo.play().catch(() => {});
-        } else {
-          whyVideo.pause();
-        }
-      });
-    }, { threshold: 0.1 });
-    whyObserver.observe(whyVideo);
+  if (whyVideo) {
+    whyVideo.muted = true;
+    whyVideo.defaultMuted = true;
+    whyVideo.setAttribute('muted', '');
+    whyVideo.setAttribute('playsinline', '');
+    whyVideo.setAttribute('webkit-playsinline', '');
+
+    let whyOnScreen = false;
+
+    const whyPlay = () => {
+      if (!whyOnScreen || document.hidden) return;
+      const p = whyVideo.play();
+      if (p && typeof p.catch === 'function') p.catch(() => {});
+    };
+
+    const whyUnlock = () => {
+      whyPlay();
+      ['pointerdown', 'touchstart', 'click', 'scroll', 'keydown'].forEach(ev =>
+        window.removeEventListener(ev, whyUnlock, true));
+    };
+    ['pointerdown', 'touchstart', 'click', 'scroll', 'keydown'].forEach(ev =>
+      window.addEventListener(ev, whyUnlock, { passive: true, capture: true }));
+
+    if ('IntersectionObserver' in window) {
+      const whyObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          whyOnScreen = entry.isIntersecting;
+          if (entry.isIntersecting) whyPlay();
+          else { try { whyVideo.pause(); } catch (e) {} }
+        });
+      }, { threshold: 0.01 });
+      whyObserver.observe(whyVideo);
+    } else {
+      whyOnScreen = true;
+      whyPlay();
+    }
+
+    // Retry once the media is actually ready — autoplay often fails during page load.
+    whyVideo.addEventListener('loadeddata', whyPlay);
+    whyVideo.addEventListener('canplay', whyPlay);
+    document.addEventListener('visibilitychange', whyPlay);
   }
 
   const headerH = () => document.querySelector('header').offsetHeight;
