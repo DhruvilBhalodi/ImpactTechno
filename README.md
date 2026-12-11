@@ -15,7 +15,7 @@ Single-page marketing website for **Impact Techno Precision LLP**, a precision m
 ├── images/               # All images, video and gallery photos
 │   ├── industries/       # Industry section photos
 │   └── components/       # Per-sector gallery photos
-├── deploy.ps1            # Optional AWS S3 + CloudFront deploy (legacy)
+├── deploy-aws-legacy.ps1 # Old AWS deploy script (AWS copy decommissioned)
 ├── update-galleries.ps1  # Rebuilds gallery-manifest.js
 └── Refresh Galleries.bat # Windows shortcut for the above
 ```

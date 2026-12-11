@@ -213,24 +213,48 @@
     galResizeTimer = setTimeout(renderGallery, 150);
   });
 
-  // Hero dial — live clock (IST, the factory's time). The orange tick is the seconds hand.
+  // Hero dial — live clock (IST, the factory's time).
+  // The seconds hand sweeps smoothly; colour indicates contact hours (9 AM – 9 PM IST).
   const heroTime = document.getElementById('heroTime');
   if (heroTime) {
     const heroTicker = document.getElementById('heroTicker');
+    const heroState = document.getElementById('heroClockState');
+    const heroArt = heroTime.closest('.hero-art');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const fmtClock = new Intl.DateTimeFormat('en-GB', {
-      timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false
-    });
-    const tickClock = () => {
+
+    const clockFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false });
+    const hourFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: 'numeric', hour12: false });
+
+    let shown = '';
+    let openState = null;
+
+    const paintClock = () => {
       const now = new Date();
-      heroTime.textContent = fmtClock.format(now);
+
+      const stamp = clockFmt.format(now);
+      if (stamp !== shown) { heroTime.textContent = stamp; shown = stamp; }
+
+      const istHour = parseInt(hourFmt.format(now), 10) % 24;
+      const isOpen = istHour >= 9 && istHour < 21;
+      if (isOpen !== openState) {
+        openState = isOpen;
+        if (heroState) heroState.textContent = isOpen ? 'OPEN NOW' : 'AFTER HOURS';
+        if (heroArt) heroArt.classList.toggle('is-closed', !isOpen);
+      }
+
       if (heroTicker && !reduced) {
-        const secs = now.getSeconds() + now.getMilliseconds() / 1000;
+        // Seconds advance continuously, not in 1-second jumps.
+        const secs = (now.getTime() / 1000) % 60;
         heroTicker.style.transform = 'rotate(' + (secs * 6) + 'deg)';
       }
     };
-    tickClock();
-    setInterval(tickClock, 250);
+
+    paintClock();
+    const clockFrame = () => {
+      if (!document.hidden) paintClock();
+      requestAnimationFrame(clockFrame);
+    };
+    requestAnimationFrame(clockFrame);
   }
 
   // Play the Why Impact background video while it is on screen.
