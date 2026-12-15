@@ -8,7 +8,7 @@
     --muted:#5C6D7B;
     --paper:#F4F7FA;
     --line:#E1E8EE;
-    --max:1180px;
+    --max:1480px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth;scroll-padding-top:96px}
@@ -19,7 +19,7 @@
   }
   img{max-width:100%;display:block}
   a{text-decoration:none;color:inherit}
-  .container{max-width:var(--max);margin:0 auto;padding:0 28px}
+  .container{width:100%;max-width:var(--max);margin:0 auto;padding:0 clamp(20px,4vw,64px)}
   .kicker{
     display:inline-flex;align-items:center;gap:10px;
     font-size:11px;letter-spacing:.24em;text-transform:uppercase;
