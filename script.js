@@ -222,7 +222,7 @@
     const heroArt = heroTime.closest('.hero-art');
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    const clockFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', hour12: false });
+    const clockFmt = new Intl.DateTimeFormat('en-US', { timeZone: 'Asia/Kolkata', hour: 'numeric', minute: '2-digit', hour12: true });
     const hourFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Kolkata', hour: 'numeric', hour12: false });
 
     let shown = '';
