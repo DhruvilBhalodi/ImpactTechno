@@ -208,7 +208,7 @@
   .cap-panel{
     position:relative;overflow:hidden;color:#fff;
     background:linear-gradient(150deg,#103A58 0%,#0A253C 55%,#0B2A45 100%);
-    border-radius:0 0 18px 18px;padding:clamp(30px,4vw,52px);
+    border-radius:0 0 18px 18px;padding:clamp(20px,2.4vw,34px);
   }
   .cap-panel::before{
     content:"";position:absolute;inset:0;pointer-events:none;
@@ -229,27 +229,27 @@
   .machine-head{display:none}
   .machine-body{opacity:1;pointer-events:auto}
   .machine-content{
-    display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
-    grid-template-areas:"info media" "spec spec";gap:32px 46px;align-items:start;
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"info media" "spec spec";gap:22px 36px;align-items:stretch;
   }
-  .machine-info{grid-area:info;min-width:0}
-  .machine-media{grid-area:media;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:14px;padding:20px;min-height:280px}
-  .machine-photo{width:100%;height:100%;max-height:400px;object-fit:contain;display:block}
-  .m-sub{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--sky);font-weight:600;margin-bottom:14px}
-  .machine-info h4{font-family:'Montserrat',sans-serif;font-size:clamp(26px,3vw,40px);font-weight:600;line-height:1.16;letter-spacing:-.01em;color:#fff;margin:0 0 18px}
+  .machine-info{grid-area:info;min-width:0;align-self:center}
+  .machine-media{grid-area:media;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:12px;padding:14px;min-height:0}
+  .machine-photo{width:100%;height:auto;max-height:480px;object-fit:contain;display:block}
+  .m-sub{font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--sky);font-weight:600;margin-bottom:12px}
+  .machine-info h4{font-family:'Montserrat',sans-serif;font-size:clamp(26px,3vw,40px);font-weight:600;line-height:1.16;letter-spacing:-.01em;color:#fff;margin:0 0 14px}
   .machine-info p{font-size:15px;color:#B7CCDC;line-height:1.75}
   .m-tags{
-    list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;
-    margin:22px 0 0;padding-top:22px;border-top:1px solid rgba(255,255,255,.18);
+    list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:11px 28px;
+    margin:18px 0 0;padding-top:18px;border-top:1px solid rgba(255,255,255,.18);
   }
   .m-tags::before{content:"Features";grid-column:1/-1;font-family:'Montserrat',sans-serif;font-size:17px;font-weight:600;color:#fff;margin-bottom:2px}
   .m-tags li{position:relative;padding-left:20px;background:none;border:0;font-size:14.5px;color:#DCEAF3;line-height:1.5}
   .m-tags li::before{content:"";position:absolute;left:0;top:.52em;width:6px;height:6px;border-top:2px solid var(--sky);border-right:2px solid var(--sky);transform:rotate(45deg)}
   .machine-content>.spec-scroll{
-    grid-area:spec;margin-top:2px;background:#fff;border-radius:12px;padding:16px 18px 8px;
+    grid-area:spec;margin-top:0;background:#fff;border-radius:12px;padding:14px 16px 6px;
   }
   .media-ph{display:none}
-  .spec-scroll{overflow-x:auto;max-width:100%;margin:16px 0 18px;-webkit-overflow-scrolling:touch}
+  .spec-scroll{overflow-x:auto;max-width:100%;margin:14px 0 10px;-webkit-overflow-scrolling:touch}
   .forge-specs{width:100%;min-width:430px;border-collapse:collapse;font-size:12.5px}
   .forge-specs caption{caption-side:top;text-align:left;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:600;padding-bottom:8px}
   .forge-specs th,.forge-specs td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
